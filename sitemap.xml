@@ -66,6 +66,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://dstechnest.com/contact.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://dstechnest.com/disclosure.html</loc>
     <lastmod>2026-12-06</lastmod>
     <priority>0.3</priority>

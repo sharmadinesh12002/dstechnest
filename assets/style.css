@@ -443,3 +443,65 @@ tbody th { font-family: var(--display); font-size: 0.95rem; font-weight: 600; }
 
 /* a little colour on the homepage intro eyebrow */
 .thesis > .eyebrow { color: var(--signal); }
+
+/* ==========================================================================
+   Contact form
+   ========================================================================== */
+.hp { position: absolute; left: -9999px; }
+
+.contact-form {
+  max-width: var(--read, 640px);
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1.1rem;
+}
+.contact-form .field { display: grid; gap: .4rem; }
+.contact-form .field > span {
+  font-family: var(--data);
+  font-size: .78rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.contact-form .field > span small { text-transform: none; letter-spacing: 0; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: .7rem .8rem;
+  box-sizing: border-box;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px rgba(11,110,140,.15);
+}
+.contact-form textarea { resize: vertical; min-height: 140px; }
+.btn-submit {
+  justify-self: start;
+  font-family: var(--data);
+  font-size: .82rem;
+  letter-spacing: .04em;
+  color: #fff;
+  background: var(--signal);
+  border: 0;
+  border-radius: 8px;
+  padding: .75rem 1.4rem;
+  cursor: pointer;
+}
+.btn-submit:hover { background: var(--signal-deep, #084f66); }
+
+.form-status {
+  max-width: var(--read, 640px);
+  margin-top: 1.2rem;
+  padding: 1rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+}
+.form-status.ok  { border-left: 4px solid var(--signal); background: #f1f8fb; }
+.form-status.err { border-left: 4px solid #e03131; background: #fff5f5; }

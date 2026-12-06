@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us — DS Tech Nest</title>
+<meta name="description" content="Get in touch with DS Tech Nest — send a message, a question or a correction and we'll reply by email.">
+<link rel="canonical" href="https://dstechnest.com/contact.html">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D66PY3BY9C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D66PY3BY9C');
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/">DS<span>/</span>TECH NEST</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Latest</a>
+      <a href="/guides/best-smart-glasses-australia.html">Guides</a>
+      <a href="/about.html">How this works</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Contact us</nav>
+
+  <article class="article">
+    <p class="eyebrow">Contact</p>
+    <h1>Contact us</h1>
+    <p class="lede">
+      Got a question, a suggestion, or spotted something that needs correcting?
+      Send us a message below and we'll reply to the email address you give us.
+    </p>
+
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contactForm" class="contact-form" action="/contact.html?sent=1">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Leave this field empty: <input name="bot-field"></label></p>
+
+      <label class="field">
+        <span>Your name</span>
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+
+      <label class="field">
+        <span>Your email <small>(so we can reply)</small></span>
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+
+      <label class="field">
+        <span>Subject</span>
+        <input type="text" name="subject">
+      </label>
+
+      <label class="field">
+        <span>Message</span>
+        <textarea name="message" rows="7" required></textarea>
+      </label>
+
+      <button type="submit" class="btn-submit">Send message</button>
+    </form>
+
+    <p id="formStatus" class="form-status" role="status" hidden></p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p><strong>DS Tech Nest</strong></p>
+      <p>Honest tech buying advice, written in Australia.</p>
+      <p><a href="/contact.html">Contact us</a></p>
+    </div>
+    <div>
+      <p><strong>Affiliate disclosure</strong></p>
+      <p>Some links on this site are affiliate links. If you buy through one, this site may earn a commission at no extra cost to you. It never changes a pick.</p>
+    </div>
+    <div>
+      <p><strong>Site</strong></p>
+      <p class="foot-links">
+        <a href="/about.html">How this works</a>
+        <a href="/privacy-policy.html">Privacy</a>
+        <a href="/terms-and-conditions.html">Terms</a>
+        <a href="/disclosure.html">Disclosure</a>
+      </p>
+      <p style="margin-top:1rem">© 2026 DS Tech Nest.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('contactForm');
+    var status = document.getElementById('formStatus');
+    // If Netlify redirected back with ?sent=1 (no-JS fallback), show success.
+    if (location.search.indexOf('sent=1') !== -1) {
+      form.hidden = true;
+      status.hidden = false;
+      status.className = 'form-status ok';
+      status.textContent = 'Thanks — your message has been sent. We’ll reply to the email you gave us.';
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = new URLSearchParams(new FormData(form)).toString();
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: data
+      }).then(function (r) {
+        if (!r.ok) throw new Error('bad status');
+        form.hidden = true;
+        status.hidden = false;
+        status.className = 'form-status ok';
+        status.textContent = 'Thanks — your message has been sent. We’ll reply to the email you gave us.';
+      }).catch(function () {
+        status.hidden = false;
+        status.className = 'form-status err';
+        status.textContent = 'Sorry, something went wrong sending your message. Please try again in a moment.';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
