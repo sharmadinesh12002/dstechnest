@@ -387,3 +387,59 @@ tbody th { font-family: var(--display); font-size: 0.95rem; font-weight: 600; }
   .site-head .wrap { min-height: 0; padding-block: 0.75rem; }
   .thesis { padding: 2.25rem 0 1.75rem; }
 }
+
+/* ==========================================================================
+   Category colour-coding + cover art
+   Each card and article carries data-cat="…"; --cat is the vivid hue (borders,
+   cover fallback) and --cat-ink a darkened, text-safe variant (eyebrows).
+   ========================================================================== */
+
+[data-cat]              { --cat: var(--signal); --cat-ink: var(--signal-deep); }
+[data-cat="phones"]     { --cat: #4f46e5; --cat-ink: #312a8f; }
+[data-cat="gaming"]     { --cat: #e03131; --cat-ink: #9c1f1f; }
+[data-cat="deals"]      { --cat: #e8590c; --cat-ink: #9c3907; }
+[data-cat="glasses"]    { --cat: #0b6e8c; --cat-ink: #073f50; }
+[data-cat="wearables"]  { --cat: #0ca678; --cat-ink: #076849; }
+[data-cat="home"]       { --cat: #2f9e44; --cat-ink: #1e6b2d; }
+[data-cat="networking"] { --cat: #1c7ed6; --cat-ink: #12538c; }
+[data-cat="power"]      { --cat: #f08c00; --cat-ink: #a86000; }
+[data-cat="audio"]      { --cat: #7048e8; --cat-ink: #43299c; }
+
+/* card gets a coloured top edge and a full-bleed cover image */
+.card { border-top: 3px solid var(--cat, var(--signal)); overflow: hidden; }
+
+.card .cover {
+  display: block;
+  margin: -1.35rem -1.35rem 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.card .cover img {
+  width: 100%;
+  aspect-ratio: 1200 / 400;
+  object-fit: cover;
+  display: block;
+  background: var(--cat);
+}
+.card .eyebrow { color: var(--cat-ink); }
+
+.card-lead .cover img { aspect-ratio: 1200 / 300; }
+
+/* in-article hero banner at the top of each post */
+.post-cover {
+  max-width: 100% !important;
+  margin: 0 0 1.6rem;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--cat, var(--signal));
+  overflow: hidden;
+}
+.post-cover img {
+  width: 100%;
+  aspect-ratio: 1200 / 340;
+  object-fit: cover;
+  display: block;
+  background: var(--cat);
+}
+.article[data-cat] .eyebrow { color: var(--cat-ink); }
+
+/* a little colour on the homepage intro eyebrow */
+.thesis > .eyebrow { color: var(--signal); }
