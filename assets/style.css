@@ -19,7 +19,7 @@
   --body: "Source Serif 4", Georgia, serif;
   --data: "IBM Plex Mono", ui-monospace, monospace;
 
-  --wrap: 1080px;
+  --wrap: 1240px;
   --read: 660px;
 }
 
@@ -136,16 +136,18 @@ h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
 
 /* ---------------------------------------------------------------- hero band */
 
-.thesis { padding: 3.5rem 0 2.5rem; }
+.thesis { padding: 4rem 0 2.75rem; text-align: center; }
+
+.thesis > .eyebrow { justify-content: center; }
 
 .thesis p {
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
-  line-height: 1.25;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  line-height: 1.2;
   letter-spacing: -0.02em;
-  max-width: 22ch;
-  margin: 0.75rem 0 0;
+  max-width: 24ch;
+  margin: 0.75rem auto 0;
 }
 
 .thesis p em { font-style: normal; color: var(--signal); }
@@ -153,11 +155,11 @@ h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
 .thesis .note {
   font-family: var(--body);
   font-weight: 400;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   color: var(--ink-2);
-  max-width: 52ch;
+  max-width: 60ch;
   letter-spacing: 0;
-  margin-top: 1rem;
+  margin: 1.1rem auto 0;
 }
 
 /* ------------------------------------------------------------------- cards */
