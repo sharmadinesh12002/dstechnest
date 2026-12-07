@@ -183,9 +183,15 @@ h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
 .card p { margin: 0 0 1rem; color: var(--ink-2); font-size: 0.98rem; }
 .card .log { margin: auto 0 0; border-bottom: 0; padding-bottom: 0; }
 
-.card-lead { grid-column: 1 / -1; }
-.card-lead h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
-.card-lead p { font-size: 1.1rem; max-width: 60ch; }
+/* The first card in the grid is always the full-width hero, so a newly
+   prepended post (e.g. from auto-posting) becomes the hero automatically
+   and no single card is ever stranded in a part-empty row. */
+.card-lead,
+.grid > .card:first-child { grid-column: 1 / -1; }
+.card-lead h3,
+.grid > .card:first-child h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.card-lead p,
+.grid > .card:first-child p { font-size: 1.1rem; max-width: 60ch; }
 
 /* -------------------------------------------------------------- method band */
 
@@ -422,7 +428,8 @@ tbody th { font-family: var(--display); font-size: 0.95rem; font-weight: 600; }
 }
 .card .eyebrow { color: var(--cat-ink); }
 
-.card-lead .cover img { aspect-ratio: 1200 / 300; }
+.card-lead .cover img,
+.grid > .card:first-child .cover img { aspect-ratio: 1200 / 300; }
 
 /* in-article hero banner at the top of each post */
 .post-cover {
